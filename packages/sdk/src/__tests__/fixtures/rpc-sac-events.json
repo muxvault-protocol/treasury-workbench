@@ -1,0 +1,28 @@
+{
+  "description": "Mock RPC SAC event data for testing parsers. Values are pre-computed base64 XDR representations.",
+  "muxed_deposit": {
+    "note": "SAC transfer event with to_muxed_id=1001 and amount=1000000000 (100 tUSDC in stroops)",
+    "value_map": {
+      "amount": "1000000000",
+      "to_muxed_id": "1001"
+    }
+  },
+  "unmuxed_deposit": {
+    "note": "SAC transfer event with plain i128 amount (no muxed ID), 500000000 (50 tUSDC)",
+    "amount": "500000000"
+  },
+  "large_id_deposit": {
+    "note": "SAC transfer with sub_account_id > 2^53-1",
+    "value_map": {
+      "amount": "250000000",
+      "to_muxed_id": "9007199254740995"
+    }
+  },
+  "max_u64_deposit": {
+    "note": "SAC transfer with max u64 sub_account_id",
+    "value_map": {
+      "amount": "100000000",
+      "to_muxed_id": "18446744073709551615"
+    }
+  }
+}
