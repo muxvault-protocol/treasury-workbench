@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  sdk-checks:
+    name: SDK Checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm --filter @muxvault/sdk typecheck
+
+      - name: Lint
+        run: pnpm --filter @muxvault/sdk lint
+        continue-on-error: true
+
+      - name: Test
+        run: pnpm --filter @muxvault/sdk test
+
+  web-checks:
+    name: Web Checks
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_STELLAR_NETWORK_PASSPHRASE: "Test SDF Network ; September 2015"
+      NEXT_PUBLIC_STELLAR_RPC_URL: https://soroban-testnet.stellar.org
+      NEXT_PUBLIC_STELLAR_HORIZON_URL: https://horizon-testnet.stellar.org
+      NEXT_PUBLIC_STELLAR_EXPLORER_URL: https://stellar.expert/explorer/testnet
+      NEXT_PUBLIC_VAULT_CONTRACT_ID: CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC
+      NEXT_PUBLIC_TUSDC_CONTRACT_ID: CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC
+      NEXT_PUBLIC_TUSDC_ASSET_CODE: tUSDC
+      NEXT_PUBLIC_TUSDC_ISSUER: GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm --filter @muxvault/web typecheck
+
+      - name: Lint
+        run: pnpm --filter @muxvault/web lint
+        continue-on-error: true
+
+      - name: Test
+        run: pnpm --filter @muxvault/web test
+
+      - name: Build
+        run: pnpm --filter @muxvault/web build
+        env:
+          DATABASE_URL: "postgresql://dummy:dummy@localhost/dummy"
+          CRON_SECRET: "ci-dummy-secret-32bytes-placeholder"
