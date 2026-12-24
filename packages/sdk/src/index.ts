@@ -41,3 +41,10 @@ export {
   proposalActionToScVal,
   derivePayoutIdHex,
 } from "./xdr.js";
+
+export {
+  buildMuxedSacTransfer,
+  submitSacTransfer,
+  sendDirectCAddressTransfer,
+} from "./sac.js";
+export type { SacTransferParams } from "./sac.js";
