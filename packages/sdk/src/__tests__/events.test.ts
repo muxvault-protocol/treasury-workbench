@@ -14,8 +14,8 @@ import type { rpc } from "@stellar/stellar-sdk";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-const TEST_CONTRACT_ID = "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC";
-const TEST_OPERATOR_G = "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7";
+const TEST_VAULT_C = "CAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQC526";
+const TEST_SAC_C = "CABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAFNSZ";
 
 function makeBaseEvent(): rpc.Api.EventResponse {
   return {
@@ -94,6 +94,29 @@ describe("parseSacDepositEvent", () => {
     expect(parsed).not.toBeNull();
     expect(parsed!.sub_account_id).toBe("18446744073709551615");
   });
+
+  it("parses event with real Address.fromString C-address topics", () => {
+    const event = makeBaseEvent();
+    event.topic = [
+      xdr.ScVal.scvSymbol("transfer"),
+      Address.fromString(TEST_SAC_C).toScVal(),
+      Address.fromString(TEST_VAULT_C).toScVal(),
+    ];
+    event.value = nativeToScVal(
+      { amount: 777000000n, to_muxed_id: 42n },
+      {
+        type: {
+          amount: ["symbol", null, "i128"],
+          to_muxed_id: ["symbol", null, "u64"],
+        } as never,
+      },
+    );
+
+    const parsed = parseSacDepositEvent(event);
+    expect(parsed).not.toBeNull();
+    expect(parsed!.amount).toBe("777000000");
+    expect(parsed!.sub_account_id).toBe("42");
+  });
 });
 
 describe("parseVaultOutflowEvent", () => {
@@ -101,14 +124,14 @@ describe("parseVaultOutflowEvent", () => {
     const event = makeBaseEvent();
     event.topic = [
       xdr.ScVal.scvSymbol("payout_executed"),
-      Address.fromString(TEST_CONTRACT_ID).toScVal(),
-      Address.fromString(TEST_OPERATOR_G).toScVal(),
+      Address.fromString(TEST_VAULT_C).toScVal(),
+      Address.fromString(TEST_SAC_C).toScVal(),
     ];
 
     const payoutIdBytes = new Uint8Array(32);
     payoutIdBytes.fill(0xab);
     event.value = nativeToScVal({
-      to: TEST_CONTRACT_ID,
+      to: TEST_VAULT_C,
       amount: 5000000n,
       sub_account_id: 1001n,
       payout_id: Buffer.from(payoutIdBytes),
@@ -132,12 +155,12 @@ describe("parseVaultOutflowEvent", () => {
     const event = makeBaseEvent();
     event.topic = [
       xdr.ScVal.scvSymbol("sweep_executed"),
-      Address.fromString(TEST_CONTRACT_ID).toScVal(),
-      Address.fromString(TEST_OPERATOR_G).toScVal(),
+      Address.fromString(TEST_VAULT_C).toScVal(),
+      Address.fromString(TEST_SAC_C).toScVal(),
     ];
 
     event.value = nativeToScVal({
-      to: TEST_CONTRACT_ID,
+      to: TEST_VAULT_C,
       amount: 10000000n,
       payout_id: Buffer.from(new Uint8Array(32)),
     }, {
@@ -171,8 +194,8 @@ describe("parseHorizonContractCredited", () => {
     const result = parseHorizonContractCredited(records[0]!);
     expect(result).not.toBeNull();
     expect(result!.type).toBe("contract_credited");
-    expect(result!.contract).toBe("CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC");
-    expect(result!.contract_muxed).toBe("WDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCAAAAAAAAAAD5F2AM");
+    expect(result!.contract).toBe("CAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQC526");
+    expect(result!.contract_muxed).toBe("WAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAAAAAAAAAAD5GVWI");
     expect(result!.contract_muxed_id).toBe("1001");
     expect(result!.amount).toBe("100.0000000");
     expect(result!.asset_code).toBe("tUSDC");
@@ -204,20 +227,20 @@ describe("parseHorizonContractCredited", () => {
 
 describe("buildSacDepositFilters", () => {
   it("produces filter with correct structure", () => {
-    const filters = buildSacDepositFilters(TEST_CONTRACT_ID, TEST_CONTRACT_ID);
+    const filters = buildSacDepositFilters(TEST_VAULT_C, TEST_VAULT_C);
     expect(filters).toHaveLength(1);
     expect(filters[0]!.type).toBe("contract");
-    expect(filters[0]!.contractIds).toEqual([TEST_CONTRACT_ID]);
+    expect(filters[0]!.contractIds).toEqual([TEST_VAULT_C]);
     expect(filters[0]!.topics).toHaveLength(2);
   });
 });
 
 describe("buildVaultOutflowFilters", () => {
   it("produces filter with correct structure", () => {
-    const filters = buildVaultOutflowFilters(TEST_CONTRACT_ID);
+    const filters = buildVaultOutflowFilters(TEST_VAULT_C);
     expect(filters).toHaveLength(1);
     expect(filters[0]!.type).toBe("contract");
-    expect(filters[0]!.contractIds).toEqual([TEST_CONTRACT_ID]);
+    expect(filters[0]!.contractIds).toEqual([TEST_VAULT_C]);
     expect(filters[0]!.topics).toHaveLength(2);
   });
 });

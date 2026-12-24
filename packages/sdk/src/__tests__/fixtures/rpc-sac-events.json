@@ -1,5 +1,9 @@
 {
   "description": "Mock RPC SAC event data for testing parsers. Values are pre-computed base64 XDR representations.",
+  "addresses": {
+    "vault_contract": "CAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQC526",
+    "sac_contract": "CABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAFNSZ"
+  },
   "muxed_deposit": {
     "note": "SAC transfer event with to_muxed_id=1001 and amount=1000000000 (100 tUSDC in stroops)",
     "value_map": {
