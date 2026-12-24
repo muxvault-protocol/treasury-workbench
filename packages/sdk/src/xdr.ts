@@ -1,6 +1,6 @@
 import { Address, nativeToScVal, xdr } from "@stellar/stellar-sdk";
 import { createHash } from "node:crypto";
-import type { OperatorPolicy, ProposalAction, Role } from "./types.js";
+import type { OperatorPolicy, ProposalAction, Role } from "./types";
 
 const MAX_U64 = 18446744073709551615n;
 

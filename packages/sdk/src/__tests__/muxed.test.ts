@@ -6,7 +6,7 @@ import {
   verifyMuxedRoundTrip,
   isMuxedContractAddress,
   isBaseContractAddress,
-} from "../muxed.js";
+} from "../muxed";
 
 const TEST_CONTRACT_ID = "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC";
 

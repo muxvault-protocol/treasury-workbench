@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import { NextResponse } from "next/server";
 import { syncEvents } from "@/lib/indexer";
 import { getPublicEnv, getServerEnv } from "@/lib/env";

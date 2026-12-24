@@ -12,15 +12,15 @@ export type {
   HorizonContractCredited,
   BucketType,
   ReconciliationResult,
-} from "./types.js";
+} from "./types";
 
 export {
   getVaultError,
   getAllVaultErrors,
   MuxVaultContractError,
   parseContractError,
-} from "./errors.js";
-export type { VaultErrorInfo } from "./errors.js";
+} from "./errors";
+export type { VaultErrorInfo } from "./errors";
 
 export {
   validateSubAccountId,
@@ -29,7 +29,7 @@ export {
   verifyMuxedRoundTrip,
   isMuxedContractAddress,
   isBaseContractAddress,
-} from "./muxed.js";
+} from "./muxed";
 
 export {
   addressToScVal,
@@ -40,17 +40,17 @@ export {
   operatorPolicyToScVal,
   proposalActionToScVal,
   derivePayoutIdHex,
-} from "./xdr.js";
+} from "./xdr";
 
 export {
   buildMuxedSacTransfer,
   submitSacTransfer,
   sendDirectCAddressTransfer,
-} from "./sac.js";
-export type { SacTransferParams } from "./sac.js";
+} from "./sac";
+export type { SacTransferParams } from "./sac";
 
-export { MuxVaultClient } from "./client.js";
-export type { MuxVaultClientConfig } from "./client.js";
+export { MuxVaultClient } from "./client";
+export type { MuxVaultClientConfig } from "./client";
 
 export {
   buildSacDepositFilters,
@@ -59,4 +59,4 @@ export {
   parseVaultOutflowEvent,
   parseHorizonContractCredited,
   fetchRpcEvents,
-} from "./events.js";
+} from "./events";

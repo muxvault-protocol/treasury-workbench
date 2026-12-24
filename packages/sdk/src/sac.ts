@@ -1,11 +1,7 @@
 import {
-  Account,
-  Asset,
   Contract,
   Keypair,
-  Networks,
   TransactionBuilder,
-  xdr,
   Address,
   nativeToScVal,
 } from "@stellar/stellar-sdk";

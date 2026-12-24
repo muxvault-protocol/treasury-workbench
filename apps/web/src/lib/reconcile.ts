@@ -1,6 +1,6 @@
 import type { ReconciliationResult } from "@muxvault/sdk";
 import { MuxVaultClient } from "@muxvault/sdk";
-import { query } from "./db.js";
+import { query } from "./db";
 
 interface ReconcileConfig {
   rpcUrl: string;

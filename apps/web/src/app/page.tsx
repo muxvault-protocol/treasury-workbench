@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import { ArchitectureCanvas } from "@/components/ArchitectureCanvas";
 import { ReconciliationBanner } from "@/components/ReconciliationBanner";
 import { SubLedgerTable } from "@/components/SubLedgerTable";

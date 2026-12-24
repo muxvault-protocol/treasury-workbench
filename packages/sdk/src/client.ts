@@ -4,9 +4,7 @@ import {
   Keypair,
   TransactionBuilder,
   xdr,
-  nativeToScVal,
   scValToNative,
-  Address,
 } from "@stellar/stellar-sdk";
 import { rpc } from "@stellar/stellar-sdk";
 import type {
@@ -16,20 +14,19 @@ import type {
   PayoutRecord,
   Proposal,
   Role,
-} from "./types.js";
+} from "./types";
 import {
   addressToScVal,
   u64ToScVal,
   i128ToScVal,
   bytes32ToScVal,
   roleToScVal,
-  operatorPolicyToScVal,
   proposalActionToScVal,
-} from "./xdr.js";
-import type { ProposalAction } from "./types.js";
-import { parseContractError, MuxVaultContractError } from "./errors.js";
+} from "./xdr";
+import type { ProposalAction } from "./types";
+import { parseContractError } from "./errors";
 
-const SIMULATION_SOURCE_SECRET = "SCZANGBA5YHTNYVVV3C7CAZMCLZPJVS6OQWAT6FKOO5SSCK3PALUNU4Y";
+const SIMULATION_SOURCE_SECRET = "SCSY6TSBHYZBMMZDOO6DD3EDWLEL2VQGY5BKL5C2HN2QUOKGMNV257Q2";
 const SIMULATION_SOURCE_KP = Keypair.fromSecret(SIMULATION_SOURCE_SECRET);
 const SIMULATION_SOURCE_PUBLIC_KEY = SIMULATION_SOURCE_KP.publicKey();
 

@@ -4,7 +4,7 @@ import {
   getAllVaultErrors,
   parseContractError,
   MuxVaultContractError,
-} from "../errors.js";
+} from "../errors";
 
 const EXPECTED_ERRORS: Array<[number, string]> = [
   [100, "EmptyAdmins"],

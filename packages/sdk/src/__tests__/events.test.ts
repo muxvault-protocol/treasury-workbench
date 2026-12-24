@@ -8,8 +8,8 @@ import {
   parseHorizonContractCredited,
   buildSacDepositFilters,
   buildVaultOutflowFilters,
-} from "../events.js";
-import { xdr, nativeToScVal, scValToNative, Address } from "@stellar/stellar-sdk";
+} from "../events";
+import { xdr, nativeToScVal, Address } from "@stellar/stellar-sdk";
 import type { rpc } from "@stellar/stellar-sdk";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));

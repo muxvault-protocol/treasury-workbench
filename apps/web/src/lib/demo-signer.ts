@@ -1,5 +1,5 @@
 import { Keypair } from "@stellar/stellar-sdk";
-import { getServerEnv, isDemoEnabled, isTestnet } from "./env.js";
+import { getServerEnv, isDemoEnabled, isTestnet } from "./env";
 
 export function requireDemoEnabled(): void {
   if (!isDemoEnabled()) {

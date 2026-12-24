@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { xdr, scValToNative } from "@stellar/stellar-sdk";
+import { scValToNative } from "@stellar/stellar-sdk";
 import {
   addressToScVal,
   u64ToScVal,
@@ -9,8 +9,8 @@ import {
   operatorPolicyToScVal,
   proposalActionToScVal,
   derivePayoutIdHex,
-} from "../xdr.js";
-import type { OperatorPolicy, ProposalAction } from "../types.js";
+} from "../xdr";
+import type { OperatorPolicy, ProposalAction } from "../types";
 
 const TEST_G_ADDR = "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7";
 const TEST_C_ADDR = "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC";

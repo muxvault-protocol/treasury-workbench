@@ -6,7 +6,7 @@ import {
   parseVaultOutflowEvent,
 } from "@muxvault/sdk";
 import type { ParsedSacDeposit, ParsedVaultOutflow, BucketType } from "@muxvault/sdk";
-import { query, withAdvisoryLock } from "./db.js";
+import { query, withAdvisoryLock } from "./db";
 
 const ADVISORY_LOCK_ID = 84003001;
 

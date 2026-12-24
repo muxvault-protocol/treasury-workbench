@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import { NextRequest, NextResponse } from "next/server";
 import { syncEvents } from "@/lib/indexer";
 import { runReconciliation } from "@/lib/reconcile";

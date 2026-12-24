@@ -4,7 +4,7 @@ import type {
   ParsedSacDeposit,
   ParsedVaultOutflow,
   HorizonContractCredited,
-} from "./types.js";
+} from "./types";
 
 type EventResponse = rpc.Api.EventResponse;
 
