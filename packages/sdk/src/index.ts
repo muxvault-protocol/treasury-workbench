@@ -21,3 +21,12 @@ export {
   parseContractError,
 } from "./errors.js";
 export type { VaultErrorInfo } from "./errors.js";
+
+export {
+  validateSubAccountId,
+  deriveMuxedContractAddress,
+  decodeMuxedContractAddress,
+  verifyMuxedRoundTrip,
+  isMuxedContractAddress,
+  isBaseContractAddress,
+} from "./muxed.js";
