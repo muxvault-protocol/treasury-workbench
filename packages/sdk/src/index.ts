@@ -48,3 +48,6 @@ export {
   sendDirectCAddressTransfer,
 } from "./sac.js";
 export type { SacTransferParams } from "./sac.js";
+
+export { MuxVaultClient } from "./client.js";
+export type { MuxVaultClientConfig } from "./client.js";
