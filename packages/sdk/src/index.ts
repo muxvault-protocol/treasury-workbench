@@ -51,3 +51,12 @@ export type { SacTransferParams } from "./sac.js";
 
 export { MuxVaultClient } from "./client.js";
 export type { MuxVaultClientConfig } from "./client.js";
+
+export {
+  buildSacDepositFilters,
+  buildVaultOutflowFilters,
+  parseSacDepositEvent,
+  parseVaultOutflowEvent,
+  parseHorizonContractCredited,
+  fetchRpcEvents,
+} from "./events.js";
